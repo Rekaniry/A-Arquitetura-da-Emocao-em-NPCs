@@ -56,13 +56,13 @@ O modelo acopla **sete camadas moduladoras** — três intrínsecas ao indivídu
 
 ### Núcleo Neuroquímico e Mapeamento de Plutchik
 
-O estado afetivo contínuo de cada agente é representado pelo vetor monoaminérgico normalizado $\vec{NT}(t) = [DA(t),\; 5\text{-HT}(t),\; NA(t)]^T \in [0, 1]^3$, centrado no equilíbrio homeostático $\vec{\beta}_{\text{base}} = [0{,}50;\; 0{,}50;\; 0{,}50]^T$ com ganhos basais assimétricos ($\alpha_{DA} = 0{,}25$, $\alpha_{5\text{-HT}} = 0{,}15$ e $\alpha_{NA} = 0{,}35$).
+O estado afetivo contínuo de cada agente é representado pelo vetor monoaminérgico normalizado $\vec{NT}(t) = [DA(t), 5\text{-HT}(t), NA(t)]^T \in [0, 1]^3$, centrado no equilíbrio homeostático $\vec\beta_{\text{base}} = [0{,}50; 0{,}50; 0{,}50]^T$ com ganhos basais assimétricos ($\alpha_{DA} = 0{,}25$, $\alpha_{5\text{-HT}} = 0{,}15$ e $\alpha_{NA} = 0{,}35$).
 
 A dinâmica interna combina:
-- **DNA Comportamental individual (10 parâmetros):** cinco traços OCEAN, duas dimensões culturais de Hofstede, multiplicador de reatividade por sexo biológico ($M_{\text{sex}}$), multiplicador metabólico alimentar ($M_{\text{fome}} \in [0{,}80;\; 1{,}20]$) e limiar individual de pressão de sono ($\theta_{\text{sono}} \in [0{,}15;\; 0{,}50]$).
+- **DNA Comportamental individual (10 parâmetros):** cinco traços OCEAN, duas dimensões culturais de Hofstede, multiplicador de reatividade por sexo biológico ($M_{\text{sex}}$), multiplicador metabólico alimentar ($M_{\text{fome}} \in [0{,}80; 1{,}20]$) e limiar individual de pressão de sono ($\theta_{\text{sono}} \in [0{,}15; 0{,}50]$).
 - **Contenção e amortecimento de borda:** deslocamento conjunto das sete camadas limitado a $c_{\max} = \pm 0{,}15$ e fator progressivo $F_{\text{borda}}$ que desacelera a aproximação perto de $0{,}0$ e $1{,}0$, impedindo travamento artificial nos vértices do cubo.
 - **Inércia afetiva e eventos fásicos:** retorno à homeostase mais lento que a ativação ($p_{\text{rec}} = 0{,}25$ na vigília; $0{,}60$ no repouso), choques emocionais probabilísticos, ruminação depressiva, contágio afetivo e congelamento motor defensivo (*Panic Freeze* e *Orienting Freeze*).
-- **Classificação radial volumétrica (25 estados):** a partir da distância euclidiana $d(t)$ ao centro do cubo, o agente é mapeado em **Homeostase** ($d < 0{,}16$) ou em uma das oito famílias de Plutchik em três cascas de intensidade — **Leve** ($d \in [0{,}16;\; 0{,}53]$), **Média** ($d \in (0{,}53;\; 0{,}70]$) e **Intensa** ($d > 0{,}70$) — preservando empiricamente a geometria cônica da Roda de Plutchik.
+- **Classificação radial volumétrica (25 estados):** a partir da distância euclidiana $d(t)$ ao centro do cubo, o agente é mapeado em **Homeostase** ($d < 0{,}16$) ou em uma das oito famílias de Plutchik em três cascas de intensidade — **Leve** ($d \in [0{,}16; 0{,}53]$), **Média** ($d \in (0{,}53; 0{,}70]$) e **Intensa** ($d > 0{,}70$) — preservando empiricamente a geometria cônica da Roda de Plutchik.
 
 <a id="pt-camadas"></a>
 
@@ -75,7 +75,7 @@ A dinâmica interna combina:
 | **C3** | Contextual | **Dimensões Culturais (Hofstede)** | Evitação da Incerteza ($UAI$) e Coletivismo ($COL$), modulando avaliação de risco, ambiguidade, cooperação e custo hedônico do isolamento. |
 | **C4** | Contextual | **Clima e Fotoperíodo** | Temperatura ambiente ($T_{\text{amb}}$), radiação solar ($L$) e umidade relativa ($U$) acopladas ao ciclo circadiano de 24 h ($1.200\text{ s}$ simulados) com nebulosidade e precipitação estocásticas. |
 | **C5** | Contextual | **Estressores Ambientais Locais** | Ruído por densidade de vizinhos ($R_{\text{local}}$), poluição atmosférica dinâmica em grade espacial $5 \times 4$ ($P_{\text{setor}}$) e ameaça física iminente ($A_{\text{iminente}}$). |
-| **C6** | Intrínseca | **Sexo Biológico** | Multiplicador de reatividade simpato-adrenérgica ($M_{\text{sex}} \in \{1{,}0;\; 1{,}1\}$) atuando seletivamente sobre o eixo noradrenérgico ($NA$). |
+| **C6** | Intrínseca | **Sexo Biológico** | Multiplicador de reatividade simpato-adrenérgica ($M_{\text{sex}} \in \{1{,}0; 1{,}1\}$) atuando seletivamente sobre o eixo noradrenérgico ($NA$). |
 | **C7** | Contextual | **Afinidade Social Direcional** | Matriz assimétrica entre pares ($A_{ij} \in [-1, +1]$) inicializada por homofilia psicológica/cultural, com atualizações contextuais amortecidas próximo às bordas, arrefecimento passivo ($\gamma_{\text{aff}} = 0{,}00018\text{ s}^{-1}$) e contágio emocional. |
 
 <a id="pt-zonas"></a>
@@ -84,18 +84,18 @@ A dinâmica interna combina:
 
 O ecossistema bidimensional contínuo ($1.920 \times 1.080\text{ px}$, povoado por $N_{\text{ag}} = 12$ agentes autônomos) instancia periodicamente dez categorias de zonas ecológicas de estímulo e ação:
 
-| ID | Zona Ecológica | Família Plutchik Base | Vetor Característico $(DA;\; 5\text{-HT};\; NA)$ | Ocupação | Duração Nominal |
+| ID | Zona Ecológica | Família Plutchik Base | Vetor Característico $(DA; 5\text{-HT}; NA)$ | Ocupação | Duração Nominal |
 | :-: | :--- | :--- | :---: | :-: | :-: |
-| 1 | **Nutrição** (`NUTRITION`) | Alegria | $[0{,}85;\; 0{,}80;\; 0{,}20]$ | 1–2 | 25,0 s |
-| 2 | **Refúgio** (`SAFETY_HAVEN`) | Confiança | $[0{,}20;\; 0{,}90;\; 0{,}10]$ | 1–2 | 45,0 s |
-| 3 | **Alarme** (`FEAR_ALARM`) | Medo | $[0{,}80;\; 0{,}15;\; 0{,}20]$ | 1–2 | 15,0 s |
-| 4 | **Exploração** (`EXPLORATION`) | Surpresa | $[0{,}85;\; 0{,}85;\; 0{,}80]$ | 1–2 | 20,0 s |
-| 5 | **Privação** (`DEPRIVATION`) | Tristeza | $[0{,}15;\; 0{,}10;\; 0{,}20]$ | 1–2 | 30,0 s |
-| 6 | **Repulsão** (`REPULSION`) | Nojo | $[0{,}20;\; 0{,}80;\; 0{,}85]$ | 1–2 | 20,0 s |
-| 7 | **Obstáculo** (`OBSTACLE`) | Raiva | $[0{,}85;\; 0{,}15;\; 0{,}85]$ | 1–2 | 30,0 s |
-| 8 | **Vigilância** (`EXPECTATION`) | Antecipação | $[0{,}15;\; 0{,}15;\; 0{,}90]$ | 1 (+ perímetro) | 30,0 s |
-| 9 | **Convívio Social** (`SOCIAL_NEUTRAL`) | Regulação Central (Mista) | $[0{,}62;\; 0{,}68;\; 0{,}38]$ | 2–6 | 75,0 s |
-| 10 | **Repouso e Sono** (`SLEEP_REST`) | Fisiológica / Circadiana | $[0{,}20;\; 0{,}70;\; 0{,}10]$ | 1 | 15,0–480,0 s |
+| 1 | **Nutrição** (`NUTRITION`) | Alegria | $[0{,}85; 0{,}80; 0{,}20]$ | 1–2 | 25,0 s |
+| 2 | **Refúgio** (`SAFETY_HAVEN`) | Confiança | $[0{,}20; 0{,}90; 0{,}10]$ | 1–2 | 45,0 s |
+| 3 | **Alarme** (`FEAR_ALARM`) | Medo | $[0{,}80; 0{,}15; 0{,}20]$ | 1–2 | 15,0 s |
+| 4 | **Exploração** (`EXPLORATION`) | Surpresa | $[0{,}85; 0{,}85; 0{,}80]$ | 1–2 | 20,0 s |
+| 5 | **Privação** (`DEPRIVATION`) | Tristeza | $[0{,}15; 0{,}10; 0{,}20]$ | 1–2 | 30,0 s |
+| 6 | **Repulsão** (`REPULSION`) | Nojo | $[0{,}20; 0{,}80; 0{,}85]$ | 1–2 | 20,0 s |
+| 7 | **Obstáculo** (`OBSTACLE`) | Raiva | $[0{,}85; 0{,}15; 0{,}85]$ | 1–2 | 30,0 s |
+| 8 | **Vigilância** (`EXPECTATION`) | Antecipação | $[0{,}15; 0{,}15; 0{,}90]$ | 1 (+ perímetro) | 30,0 s |
+| 9 | **Convívio Social** (`SOCIAL_NEUTRAL`) | Regulação Central (Mista) | $[0{,}62; 0{,}68; 0{,}38]$ | 2–6 | 75,0 s |
+| 10 | **Repouso e Sono** (`SLEEP_REST`) | Fisiológica / Circadiana | $[0{,}20; 0{,}70; 0{,}10]$ | 1 | 15,0–480,0 s |
 
 ---
 
@@ -185,7 +185,7 @@ A-Arquitetura-da-Emocao-em-NPCs/
 ### 1. Clonar o repositório
 
 ```bash
-git clone [https://github.com/Rekaniry/A-Arquitetura-da-Emocao-em-NPCs.git](https://github.com/Rekaniry/A-Arquitetura-da-Emocao-em-NPCs.git)
+git clone https://github.com/Rekaniry/A-Arquitetura-da-Emocao-em-NPCs.git
 cd A-Arquitetura-da-Emocao-em-NPCs
 ```
 
@@ -193,7 +193,7 @@ cd A-Arquitetura-da-Emocao-em-NPCs
 
 1. Abra o **Godot Engine 4.7.2**.
 2. Clique em **Importar** e selecione o arquivo `src/project.godot`.
-3. Execute a cena principal (`src/scenes/simulation_world.tscn`) para inspeção visual interativa ($50\times$) ou ajuste os parâmetros de bateria experimental, chaves das camadas ($C_1$–$C_7$) e modo sem renderização (`no_render_training = true`, $500\times$) em `src/scripts/GlobalSettings.gd`.
+3. Execute a cena principal (`src/scenes/simulation_world.tscn`) para inspeção visual interativa ($50\times$) ou ajuste os parâmetros de bateria experimental, chaves das camadas ($C_1$ a $C_7$) e modo sem renderização (`no_render_training = true`, $500\times$) em `src/scripts/GlobalSettings.gd`.
 
 ### 3. Executar os scripts de análise estatística (Python 3)
 
@@ -221,7 +221,7 @@ python analise_needs.py
 
 ## Relatório Completo
 
-A formalização matemática integral (Equações 1 a 216), as matrizes paramétricas das dez zonas ecológicas, todas as 128 configurações da ablação fatorial e a discussão detalhada das hipóteses $H_1$–$H_5$ estão disponíveis no documento completo incluído neste repositório:
+A formalização matemática integral (Equações 1 a 216), as matrizes paramétricas das dez zonas ecológicas, todas as 128 configurações da ablação fatorial e a discussão detalhada das hipóteses $H_1$ a $H_5$ estão disponíveis no documento completo incluído neste repositório:
 
 - [`Relatório de Projeto Final 2 Felipe de Aragão Falcão 2120360.pdf`](Relat%C3%B3rio%20de%20Projeto%20Final%202%20Felipe%20de%20Arag%C3%A3o%20Falc%C3%A3o%202120360.pdf) *(164 páginas)*
 
@@ -243,7 +243,7 @@ Se este código, modelo matemático ou protocolo experimental for útil em sua p
   address     = {Rio de Janeiro, RJ, Brasil},
   year        = {2026},
   month       = {December},
-  url         = {[https://github.com/Rekaniry/A-Arquitetura-da-Emocao-em-NPCs](https://github.com/Rekaniry/A-Arquitetura-da-Emocao-em-NPCs)}
+  url         = {https://github.com/Rekaniry/A-Arquitetura-da-Emocao-em-NPCs}
 }
 ```
 
@@ -304,13 +304,13 @@ The model couples **seven modulatory layers** — three intrinsic and four conte
 
 ### Neurochemical Core and Plutchik Mapping
 
-Each agent's continuous affective state is represented by the normalized monoaminergic vector $\vec{NT}(t) = [DA(t),\; 5\text{-HT}(t),\; NA(t)]^T \in [0, 1]^3$, anchored at the homeostatic center $\vec{\beta}_{\text{base}} = [0.50;\; 0.50;\; 0.50]^T$ with asymmetric baseline gains ($\alpha_{DA} = 0.25$, $\alpha_{5\text{-HT}} = 0.15$, and $\alpha_{NA} = 0.35$).
+Each agent's continuous affective state is represented by the normalized monoaminergic vector $\vec{NT}(t) = [DA(t), 5\text{-HT}(t), NA(t)]^T \in [0, 1]^3$, anchored at the homeostatic center $\vec\beta_{\text{base}} = [0.50; 0.50; 0.50]^T$ with asymmetric baseline gains ($\alpha_{DA} = 0.25$, $\alpha_{5\text{-HT}} = 0.15$, and $\alpha_{NA} = 0.35$).
 
 Internal dynamics integrate:
-- **Individual Behavioral DNA (10 parameters):** five OCEAN personality traits, two Hofstede cultural dimensions, biological sex reactivity multiplier ($M_{\text{sex}}$), metabolic hunger multiplier ($M_{\text{fome}} \in [0.80;\; 1.20]$), and individual sleep-pressure threshold ($\theta_{\text{sono}} \in [0.15;\; 0.50]$).
+- **Individual Behavioral DNA (10 parameters):** five OCEAN personality traits, two Hofstede cultural dimensions, biological sex reactivity multiplier ($M_{\text{sex}}$), metabolic hunger multiplier ($M_{\text{fome}} \in [0.80; 1.20]$), and individual sleep-pressure threshold ($\theta_{\text{sono}} \in [0.15; 0.50]$).
 - **Bounded modulation and edge damping:** combined seven-layer shift capped at $c_{\max} = \pm 0.15$ and progressive boundary damping $F_{\text{borda}}$ near $0.0$ and $1.0$, preventing artificial saturation at the cube's vertices.
 - **Affective inertia and phasic events:** slower homeostatic return than activation ($p_{\text{rec}} = 0.25$ awake; $0.60$ sleeping), stochastic emotional shocks, depressive rumination, emotional contagion, and defensive motor freezing (*Panic Freeze* and *Orienting Freeze*).
-- **Volumetric radial classification (25 states):** based on the Euclidean distance $d(t)$ from the neutral center, agents map to **Homeostasis** ($d < 0.16$) or to one of Plutchik's eight primary families across three intensity shells — **Mild** ($d \in [0.16;\; 0.53]$), **Medium** ($d \in (0.53;\; 0.70]$), and **Intense** ($d > 0.70$) — empirically preserving Plutchik's conical intensity hierarchy.
+- **Volumetric radial classification (25 states):** based on the Euclidean distance $d(t)$ from the neutral center, agents map to **Homeostasis** ($d < 0.16$) or to one of Plutchik's eight primary families across three intensity shells — **Mild** ($d \in [0.16; 0.53]$), **Medium** ($d \in (0.53; 0.70]$), and **Intense** ($d > 0.70$) — empirically preserving Plutchik's conical intensity hierarchy.
 
 <a id="en-layers"></a>
 
@@ -323,7 +323,7 @@ Internal dynamics integrate:
 | **C3** | Contextual | **Hofstede Cultural Dimensions** | Uncertainty Avoidance ($UAI$) and Collectivism ($COL$), modulating risk appraisal, ambiguity intolerance, cooperation, and hedonic cost of isolation. |
 | **C4** | Contextual | **Climate and Photoperiod** | Ambient temperature ($T_{\text{amb}}$), solar luminosity ($L$), and relative humidity ($U$) coupled to a 24-hour circadian clock ($1{,}200\text{ s}$ simulated) with stochastic cloud cover and rainfall. |
 | **C5** | Contextual | **Local Environmental Stressors** | Crowding noise ($R_{\text{local}}$), dynamic sector pollution on a $5 \times 4$ spatial grid ($P_{\text{setor}}$), and imminent physical threat ($A_{\text{iminente}}$). |
-| **C6** | Intrinsic | **Biological Sex** | Sympatho-adrenergic reactivity multiplier ($M_{\text{sex}} \in \{1.0;\; 1.1\}$) acting selectively on the noradrenergic ($NA$) axis. |
+| **C6** | Intrinsic | **Biological Sex** | Sympatho-adrenergic reactivity multiplier ($M_{\text{sex}} \in \{1.0; 1.1\}$) acting selectively on the noradrenergic ($NA$) axis. |
 | **C7** | Contextual | **Directional Pairwise Social Affinity** | Asymmetric pairwise matrix ($A_{ij} \in [-1, +1]$) initialized via psychological/cultural homophily, with boundary-damped contextual updates, passive cooling ($\gamma_{\text{aff}} = 0.00018\text{ s}^{-1}$), and emotional contagion. |
 
 <a id="en-zones"></a>
@@ -332,18 +332,18 @@ Internal dynamics integrate:
 
 The continuous 2D ecosystem ($1{,}920 \times 1{,}080\text{ px}$, populated by $N_{\text{ag}} = 12$ autonomous agents) periodically spawns ten ecological stimulus-action zones:
 
-| ID | Ecological Zone | Base Plutchik Family | Target Vector $(DA;\; 5\text{-HT};\; NA)$ | Capacity | Nominal Duration |
+| ID | Ecological Zone | Base Plutchik Family | Target Vector $(DA; 5\text{-HT}; NA)$ | Capacity | Nominal Duration |
 | :-: | :--- | :--- | :---: | :-: | :-: |
-| 1 | **Nutrition** (`NUTRITION`) | Joy | $[0.85;\; 0.80;\; 0.20]$ | 1–2 | 25.0 s |
-| 2 | **Safety Haven** (`SAFETY_HAVEN`) | Trust | $[0.20;\; 0.90;\; 0.10]$ | 1–2 | 45.0 s |
-| 3 | **Fear Alarm** (`FEAR_ALARM`) | Fear | $[0.80;\; 0.15;\; 0.20]$ | 1–2 | 15.0 s |
-| 4 | **Exploration** (`EXPLORATION`) | Surprise | $[0.85;\; 0.85;\; 0.80]$ | 1–2 | 20.0 s |
-| 5 | **Deprivation** (`DEPRIVATION`) | Sadness | $[0.15;\; 0.10;\; 0.20]$ | 1–2 | 30.0 s |
-| 6 | **Repulsion** (`REPULSION`) | Disgust | $[0.20;\; 0.80;\; 0.85]$ | 1–2 | 20.0 s |
-| 7 | **Obstacle** (`OBSTACLE`) | Anger | $[0.85;\; 0.15;\; 0.85]$ | 1–2 | 30.0 s |
-| 8 | **Vigilance** (`EXPECTATION`) | Anticipation | $[0.15;\; 0.15;\; 0.90]$ | 1 (+ perimeter) | 30.0 s |
-| 9 | **Social Gathering** (`SOCIAL_NEUTRAL`) | Central Regulation (Mixed) | $[0.62;\; 0.68;\; 0.38]$ | 2–6 | 75.0 s |
-| 10 | **Sleep & Rest** (`SLEEP_REST`) | Physiological / Circadian | $[0.20;\; 0.70;\; 0.10]$ | 1 | 15.0–480.0 s |
+| 1 | **Nutrition** (`NUTRITION`) | Joy | $[0.85; 0.80; 0.20]$ | 1–2 | 25.0 s |
+| 2 | **Safety Haven** (`SAFETY_HAVEN`) | Trust | $[0.20; 0.90; 0.10]$ | 1–2 | 45.0 s |
+| 3 | **Fear Alarm** (`FEAR_ALARM`) | Fear | $[0.80; 0.15; 0.20]$ | 1–2 | 15.0 s |
+| 4 | **Exploration** (`EXPLORATION`) | Surprise | $[0.85; 0.85; 0.80]$ | 1–2 | 20.0 s |
+| 5 | **Deprivation** (`DEPRIVATION`) | Sadness | $[0.15; 0.10; 0.20]$ | 1–2 | 30.0 s |
+| 6 | **Repulsion** (`REPULSION`) | Disgust | $[0.20; 0.80; 0.85]$ | 1–2 | 20.0 s |
+| 7 | **Obstacle** (`OBSTACLE`) | Anger | $[0.85; 0.15; 0.85]$ | 1–2 | 30.0 s |
+| 8 | **Vigilance** (`EXPECTATION`) | Anticipation | $[0.15; 0.15; 0.90]$ | 1 (+ perimeter) | 30.0 s |
+| 9 | **Social Gathering** (`SOCIAL_NEUTRAL`) | Central Regulation (Mixed) | $[0.62; 0.68; 0.38]$ | 2–6 | 75.0 s |
+| 10 | **Sleep & Rest** (`SLEEP_REST`) | Physiological / Circadian | $[0.20; 0.70; 0.10]$ | 1 | 15.0–480.0 s |
 
 ---
 
@@ -433,7 +433,7 @@ A-Arquitetura-da-Emocao-em-NPCs/
 ### 1. Clone the repository
 
 ```bash
-git clone [https://github.com/Rekaniry/A-Arquitetura-da-Emocao-em-NPCs.git](https://github.com/Rekaniry/A-Arquitetura-da-Emocao-em-NPCs.git)
+git clone https://github.com/Rekaniry/A-Arquitetura-da-Emocao-em-NPCs.git
 cd A-Arquitetura-da-Emocao-em-NPCs
 ```
 
@@ -441,7 +441,7 @@ cd A-Arquitetura-da-Emocao-em-NPCs
 
 1. Open **Godot Engine 4.7.2**.
 2. Click **Import** and select `src/project.godot`.
-3. Run the main scene (`src/scenes/simulation_world.tscn`) for interactive visual inspection ($50\times$), or configure experimental batches, layer switches ($C_1$–$C_7$), and headless mode (`no_render_training = true`, $500\times$) in `src/scripts/GlobalSettings.gd`.
+3. Run the main scene (`src/scenes/simulation_world.tscn`) for interactive visual inspection ($50\times$), or configure experimental batches, layer switches ($C_1$ to $C_7$), and headless mode (`no_render_training = true`, $500\times$) in `src/scripts/GlobalSettings.gd`.
 
 ### 3. Run the statistical analysis scripts (Python 3)
 
@@ -469,7 +469,7 @@ python analise_needs.py
 
 ## Full Thesis Report
 
-The complete mathematical formalization (Equations 1–216), parametric matrices for all ten ecological zones, all 128 factorial ablation rows, and detailed discussion of hypotheses $H_1$–$H_5$ are available in the full report included in this repository (in Portuguese, with English Abstract):
+The complete mathematical formalization (Equations 1–216), parametric matrices for all ten ecological zones, all 128 factorial ablation rows, and detailed discussion of hypotheses $H_1$ to $H_5$ are available in the full report included in this repository (in Portuguese, with English Abstract):
 
 - [`Relatório de Projeto Final 2 Felipe de Aragão Falcão 2120360.pdf`](Relat%C3%B3rio%20de%20Projeto%20Final%202%20Felipe%20de%20Arag%C3%A3o%20Falc%C3%A3o%202120360.pdf) *(164 pages)*
 
@@ -491,7 +491,7 @@ If you use this codebase, mathematical formulation, or experimental protocol in 
   address     = {Rio de Janeiro, RJ, Brazil},
   year        = {2026},
   month       = {December},
-  url         = {[https://github.com/Rekaniry/A-Arquitetura-da-Emocao-em-NPCs](https://github.com/Rekaniry/A-Arquitetura-da-Emocao-em-NPCs)}
+  url         = {https://github.com/Rekaniry/A-Arquitetura-da-Emocao-em-NPCs}
 }
 ```
 
